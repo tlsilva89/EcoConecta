@@ -1,0 +1,16 @@
+# .NET
+bin/
+obj/
+*.user
+publish*/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Editores / SO
+.vscode/
+.idea/
+.DS_Store
+*.log

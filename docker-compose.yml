@@ -1,0 +1,24 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: ecoconecta-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ecoconecta
+      POSTGRES_PASSWORD: ecoconecta
+      POSTGRES_DB: ecoconecta_db
+      TZ: America/Sao_Paulo
+    ports:
+      - "5433:5432"
+    volumes:
+      - ecoconecta_pgdata:/var/lib/postgresql/data
+      # Scripts rodam automaticamente na primeira inicializacao (ordem alfabetica)
+      - ./db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ecoconecta -d ecoconecta_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  ecoconecta_pgdata:
